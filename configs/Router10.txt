@@ -1,0 +1,289 @@
+! Router10 (EVE-NG node Router10) - running configuration, Project-1, 27 Dec 2026
+!
+! Last configuration change at 17:43:43 UTC Sun Dec 27 2026
+!
+version 17.18
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname Router
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+login on-success log
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-67109024
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-67109024
+ revocation-check none
+ rsakeypair TP-self-signed-67109024
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-67109024
+ certificate self-signed 01
+  3082032C 30820214 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  2F312D30 2B060355 04030C24 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 36373130 39303234 301E170D 32363132 32353233 34383534 
+  5A170D33 36313232 34323334 3835345A 302F312D 302B0603 5504030C 24494F53 
+  2D53656C 662D5369 676E6564 2D436572 74696669 63617465 2D363731 30393032 
+  34308201 22300D06 092A8648 86F70D01 01010500 0382010F 00308201 0A028201 
+  01008E4F 8A0AB9B9 2432A98D 1EECB4DC A2A3D118 66196F81 25880D01 C2B080AF 
+  153F25F0 27416E1B 2ED0BD82 B74B4742 85163AF0 5228D4DA 886CBBA1 D402D84C 
+  072A74CC EAB9E5B7 CF6AE5B7 A48C3859 2C40981C 18CBE239 8A0718E4 03A1892C 
+  CBA5226D AAFC80D7 67256459 CF789F84 705A7F3F 7CBF19C0 2B4788EE 4B7FBB18 
+  F9FA3E37 1BD435C4 326C05EC 2E7EF1A0 181E0270 B6ED43E6 A76196B9 C6A0406E 
+  AEA2213D B84575B6 18DC27A3 A78DFBD8 EE0B8C79 A0332419 865C2F1A 39351E3D 
+  AC6E1711 1B5CE4CB 3960974C A79322A4 5EE13AD4 C2623E33 2613CB33 6CE7668A 
+  5E0DCF06 709E0BEA 375133C6 7ABDF736 CAB75066 FC76E0ED 14F9AEAE 94AE8F86 
+  0AA50203 010001A3 53305130 1D060355 1D0E0416 0414C3F3 DA85A826 12DC8B1F 
+  91E6443A 183E5A71 8D69301F 0603551D 23041830 168014C3 F3DA85A8 2612DC8B 
+  1F91E644 3A183E5A 718D6930 0F060355 1D130101 FF040530 030101FF 300D0609 
+  2A864886 F70D0101 0D050003 82010100 1374613F 8F2D546B 98076900 34B57A2C 
+  9D12BFC6 46C6DF28 69A3DC3E 880452E3 EAC52607 83052E8C FD68A316 9D67F684 
+  E7E34F19 CD516E87 29E6B79C DC79AA60 8BB1C792 C12438B1 21293322 8840762F 
+  E7967586 731CC928 83933DAF 5487041D E11C8DEC F63073D7 57114260 CFF90F74 
+  B60A3E43 99D8EBFE 7FC9A5D5 7A8B319D 6ED28544 4779B30E 730BAFE1 E7377954 
+  EACF087D 97951D9A 36F0AC7C 88F00175 80977E30 2BB2CF08 59864F54 7D068DA4 
+  478D4A86 1CBA3082 82F32E8F 68246A58 714B9365 F99453A3 27EEF6F9 07CECA33 
+  1EDB84FB 4CFF32B8 B4813422 D7E5ABD6 FCC8C81C 6E2A3CFB 02103188 8DB108DB 
+  B4AACD7B E9DF7A8E 88FA9F22 765C3CC0
+  	quit
+!
+!
+memory free low-watermark processor 79866
+!
+!
+spanning-tree mode rapid-pvst
+!
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ ip address 100.100.100.2 255.255.255.0
+!
+interface Ethernet0/1
+ no ip address
+!
+interface Ethernet0/2
+ no ip address
+!
+interface Ethernet0/3
+ no ip address
+ shutdown
+!
+interface Ethernet1/0
+ no ip address
+!
+interface Ethernet1/0.50
+ encapsulation dot1Q 50
+ ip address 192.168.5.1 255.255.255.0
+!
+interface Ethernet1/0.60
+ encapsulation dot1Q 60
+ ip address 192.168.6.1 255.255.255.0
+!
+interface Ethernet1/1
+ no ip address
+ shutdown
+!
+interface Ethernet1/2
+ no ip address
+ shutdown
+!
+interface Ethernet1/3
+ no ip address
+ shutdown
+!
+interface Ethernet2/0
+ no ip address
+ shutdown
+!
+interface Ethernet2/1
+ no ip address
+ shutdown
+!
+interface Ethernet2/2
+ no ip address
+ shutdown
+!
+interface Ethernet2/3
+ no ip address
+ shutdown
+!
+interface Ethernet3/0
+ no ip address
+ shutdown
+!
+interface Ethernet3/1
+ no ip address
+ shutdown
+!
+interface Ethernet3/2
+ no ip address
+ shutdown
+!
+interface Ethernet3/3
+ no ip address
+ shutdown
+!
+interface Serial4/0
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial4/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial4/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial4/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial5/0
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial5/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial5/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial5/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial6/0
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial6/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial6/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial6/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial7/0
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial7/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial7/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial7/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+!
+router eigrp 1
+ network 100.0.0.0
+ network 192.168.5.0
+ network 192.168.6.0
+!
+ip forward-protocol nd
+!
+!
+ip http server
+ip http secure-server
+ip ssh bulk-mode 131072
+no logging btrace
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ activation-character 13
+ logging synchronous
+line aux 0
+ activation-character 13
+line vty 0 4
+ activation-character 13
+ login
+ transport input ssh
+!
+!
+!
+!
+end

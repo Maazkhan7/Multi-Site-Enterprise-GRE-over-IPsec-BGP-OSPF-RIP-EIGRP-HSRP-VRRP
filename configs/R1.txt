@@ -1,0 +1,310 @@
+! R1 (EVE-NG node Router2) - running configuration, Project-1, 27 Dec 2026
+!
+! Last configuration change at 17:48:54 UTC Sun Dec 27 2026
+!
+version 17.18
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname R1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+login on-success log
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-67108896
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-67108896
+ revocation-check none
+ rsakeypair TP-self-signed-67108896
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-67108896
+ certificate self-signed 01
+  3082032C 30820214 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  2F312D30 2B060355 04030C24 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 36373130 38383936 301E170D 32363132 32353030 30353332 
+  5A170D33 36313232 34303030 3533325A 302F312D 302B0603 5504030C 24494F53 
+  2D53656C 662D5369 676E6564 2D436572 74696669 63617465 2D363731 30383839 
+  36308201 22300D06 092A8648 86F70D01 01010500 0382010F 00308201 0A028201 
+  0100A228 CB8FEB0C 711501A3 33B74E11 6F76A0B6 863A73AF C84886B1 3F9EAA38 
+  BDE5E92C 1A853E85 5FB4A26E AE8D6D88 D3AE3CF3 AFD815DA 0F692ACE B8576389 
+  2433CFBA 8A416F79 AB74D3B7 91F4590E 99DDE6A4 BB1F6F38 9B36118B A8E9DBB0 
+  048C691C 08DB884B 63A82285 0ABF0C90 D41EC1E6 F564CE22 9CB663AD 7BA485A2 
+  01AA5BB9 58767933 2EFBA97B 1AF269C2 1819A386 844A657D 0356A8E9 30B7BAF6 
+  86B7CA3B 71176A8C C0CF7E85 3CF88406 16270A9C C50D0837 56396DE4 238DF393 
+  27943F08 C8126992 04C5793C 3D7E770A 9D991615 36B813E9 50BEF749 B04F3EA6 
+  20D137E9 1020B214 5E0581AD 8C9263A3 600700DD 1526C36A 5472365F 9D2913B2 
+  268B0203 010001A3 53305130 1D060355 1D0E0416 04149811 6E4998F6 F8651094 
+  C4BA5025 819013AA C0E8301F 0603551D 23041830 16801498 116E4998 F6F86510 
+  94C4BA50 25819013 AAC0E830 0F060355 1D130101 FF040530 030101FF 300D0609 
+  2A864886 F70D0101 0D050003 82010100 537D9ECE E40A7C57 BABAFB4F B165B08D 
+  DDEC56C9 3A4FD0B7 778177B2 F75A6BDB 0A05F695 19EFEA0A 43F5EB51 9420B96A 
+  783C8386 85185CEB 8842DC09 5AEC74E4 3A766F0B B074EC8E BD4B4EB5 18E019D2 
+  DAAF7896 3268027F 5354AC43 2CAD9324 AD9B2E0B FE544F2A E00B0BC5 ED5D39FE 
+  491FDDC2 0B20D10C C1C1B084 B7980697 EB76B59D AFD327DD 06E9802F B8E592B8 
+  D2EA4D7D F330BC8A BC15FE5C E82EDABE 0F1C3D1A 20D49E02 8EB6F091 BD7A82C3 
+  00C436B8 616E0553 15D8146A 0BC9BC25 C87B299A CE8C1F8E 1899D424 AAF96EAF 
+  24AE4542 8193B17C C3AA2B62 CCD6FDCC 2C24E0D8 BE4DD0E4 350FA39A 6E5E64EA 
+  928113B7 92B28601 695F705B C15AE9C4
+  	quit
+!
+!
+memory free low-watermark processor 79866
+!
+!
+spanning-tree mode rapid-pvst
+!
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+crypto isakmp policy 10
+ encryption aes 256
+ hash sha256
+ authentication pre-share
+ group 14
+crypto isakmp key <pre-shared-key> address 2.1.1.2        
+!
+!
+crypto ipsec transform-set P1-TS esp-aes 256 esp-sha256-hmac 
+ mode transport
+!
+crypto ipsec profile P1-GRE
+ set transform-set P1-TS 
+!
+!
+!
+!
+!
+!
+!
+!
+interface Tunnel1
+ ip address 200.100.100.1 255.255.255.0
+ tunnel source Serial4/0
+ tunnel destination 2.1.1.2
+ tunnel protection ipsec profile P1-GRE
+!
+interface Ethernet0/0
+ ip address 10.1.1.1 255.255.255.0
+!
+interface Ethernet0/1
+ ip address 20.1.1.1 255.255.255.0
+!
+interface Ethernet0/2
+ no ip address
+ shutdown
+!
+interface Ethernet0/3
+ no ip address
+ shutdown
+!
+interface Ethernet1/0
+ no ip address
+ shutdown
+!
+interface Ethernet1/1
+ no ip address
+ shutdown
+!
+interface Ethernet1/2
+ no ip address
+ shutdown
+!
+interface Ethernet1/3
+ no ip address
+ shutdown
+!
+interface Ethernet2/0
+ no ip address
+ shutdown
+!
+interface Ethernet2/1
+ no ip address
+ shutdown
+!
+interface Ethernet2/2
+ no ip address
+ shutdown
+!
+interface Ethernet2/3
+ no ip address
+ shutdown
+!
+interface Ethernet3/0
+ no ip address
+ shutdown
+!
+interface Ethernet3/1
+ no ip address
+ shutdown
+!
+interface Ethernet3/2
+ no ip address
+ shutdown
+!
+interface Ethernet3/3
+ no ip address
+ shutdown
+!
+interface Serial4/0
+ ip address 1.1.1.1 255.255.255.0
+ serial restart-delay 0
+!
+interface Serial4/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial4/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial4/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial5/0
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial5/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial5/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial5/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial6/0
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial6/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial6/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial6/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial7/0
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial7/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial7/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial7/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+router ospf 1
+ redistribute ospf 2
+ network 10.0.0.0 0.255.255.255 area 0
+ network 20.0.0.0 0.255.255.255 area 0
+ network 192.0.0.0 0.255.255.255 area 0
+!
+router ospf 2
+ redistribute ospf 1
+ network 200.0.0.0 0.255.255.255 area 0
+!
+router bgp 10
+ bgp log-neighbor-changes
+ redistribute ospf 1 match internal external 1 external 2
+ neighbor 1.1.1.2 remote-as 10
+!
+ip forward-protocol nd
+!
+!
+ip http server
+ip http secure-server
+ip ssh bulk-mode 131072
+no logging btrace
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ activation-character 13
+ logging synchronous
+line aux 0
+ activation-character 13
+line vty 0 4
+ activation-character 13
+ login
+ transport input ssh
+!
+!
+!
+!
+end

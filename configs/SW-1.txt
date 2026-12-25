@@ -1,0 +1,203 @@
+! SW-1 (EVE-NG node Switch21) - running configuration, Project-1, 27 Dec 2026
+!
+! Last configuration change at 17:43:49 UTC Sun Dec 27 2026
+!
+version 17.18
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname SW-1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip audit notify log
+ip audit po max-events 100
+ip cef
+login on-success log
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-67109200
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-67109200
+ revocation-check none
+ rsakeypair TP-self-signed-67109200
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-67109200
+ certificate self-signed 01
+  3082032C 30820214 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  2F312D30 2B060355 04030C24 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 36373130 39323030 301E170D 32363132 32353030 35373437 
+  5A170D33 36313232 34303035 3734375A 302F312D 302B0603 5504030C 24494F53 
+  2D53656C 662D5369 676E6564 2D436572 74696669 63617465 2D363731 30393230 
+  30308201 22300D06 092A8648 86F70D01 01010500 0382010F 00308201 0A028201 
+  0100C237 EE34CC65 2A78F117 47B5CA1D 87765CB9 33F533F7 223E33F0 0A12E4D2 
+  1A45FCC9 E18C5530 B8A2D6AE 16499C56 E23EAABF D9832266 0AC99AB3 C654F0DA 
+  69BC2CC4 D0AF53B7 ABAEFED8 714F83B8 7C75BF8D 1DCF9BAA 9512E07A 5E06D2A2 
+  34E6366E F6B9F98B C2BC7766 7640A3FB 4D79D882 C6328D88 54A8865B 656F75D5 
+  3FD6DBD7 C8B94118 1DD17686 08983D51 D00169AB 7D10A596 51CAF0DB DA12B537 
+  1A744BEE 5BC83111 9D396CE3 B529B960 1CD0A484 9C551CB1 C26D8D96 C15A7CFD 
+  900BA9B5 790DA012 12079E5C D8E9032E F823A58A E3D28E9C 811FCC2B 5E9D2A87 
+  9CF11208 46274F54 95C00E46 FA1A57FC 99CF282A F8B68494 675E550B 6C4BAD7D 
+  5AF30203 010001A3 53305130 1D060355 1D0E0416 0414B6FD F5B6A22F B9EFC17D 
+  39722432 9D78E28F 946C301F 0603551D 23041830 168014B6 FDF5B6A2 2FB9EFC1 
+  7D397224 329D78E2 8F946C30 0F060355 1D130101 FF040530 030101FF 300D0609 
+  2A864886 F70D0101 0D050003 82010100 87D2F97E 722C15F8 6B4CC7BE F16A1D4C 
+  A34F2355 52EBCBA3 2F62903E 70BBFEFE 2CEDC7FB 88475132 0F95808F 0034DD88 
+  8F0D0E8B 26B6018A 70C52241 C014325B 7D108DDA 4B9332D1 4521999A 92959382 
+  B6E09B3C 0037D360 58470299 C214A96D 43E089D0 6D5B617A 629DE93A E0AFE5DB 
+  DE3B964D D94D4ECF 2DFF1507 960566BF B91AB5C4 81E96E6C 66BA9616 31304D98 
+  B2AA4E47 527D9106 7978DD78 ECF8BEE7 D54F8522 584E7322 99C90C9F 297799A6 
+  83323F2D B3F3DCFE 90B0CB8E 1BFF07F9 FF642D02 77EFDB64 E94A742F AE0981F9 
+  E253B23D 5C8D897D 40C97884 93F61584 F0EF5847 6D67FB01 1BDBFFA6 3D0D53B8 
+  546AA6B7 D92C5C2F 81B1E090 339500EC
+  	quit
+!
+!
+memory free low-watermark processor 79236
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+!
+vlan internal allocation policy ascending
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet0/2
+ switchport access vlan 10
+ switchport mode access
+!
+interface Ethernet0/3
+ switchport access vlan 10
+ switchport mode access
+!
+interface Ethernet1/0
+ switchport access vlan 20
+ switchport mode access
+!
+interface Ethernet1/1
+ switchport access vlan 20
+ switchport mode access
+!
+interface Ethernet1/2
+ switchport access vlan 30
+ switchport mode access
+!
+interface Ethernet1/3
+ switchport access vlan 30
+ switchport mode access
+!
+interface Ethernet2/0
+ switchport access vlan 40
+ switchport mode access
+!
+interface Ethernet2/1
+ switchport access vlan 40
+ switchport mode access
+!
+interface Ethernet2/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet2/3
+!
+interface Ethernet3/0
+!
+interface Ethernet3/1
+!
+interface Ethernet3/2
+!
+interface Ethernet3/3
+!
+interface Ethernet4/0
+!
+interface Ethernet4/1
+!
+interface Ethernet4/2
+!
+interface Ethernet4/3
+!
+interface Ethernet5/0
+!
+interface Ethernet5/1
+!
+interface Ethernet5/2
+!
+interface Ethernet5/3
+!
+interface Ethernet6/0
+!
+interface Ethernet6/1
+!
+interface Ethernet6/2
+!
+interface Ethernet6/3
+!
+interface Ethernet7/0
+!
+interface Ethernet7/1
+!
+interface Ethernet7/2
+!
+interface Ethernet7/3
+!
+ip forward-protocol nd
+!
+!
+ip http server
+ip http secure-server
+ip ssh bulk-mode 131072
+!
+no logging btrace
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login
+ transport input ssh
+!
+!
+end

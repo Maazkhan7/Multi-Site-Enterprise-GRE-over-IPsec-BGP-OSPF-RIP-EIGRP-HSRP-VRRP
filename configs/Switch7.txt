@@ -1,0 +1,163 @@
+! Switch7 (EVE-NG node Switch7) - running configuration, Project-1, 27 Dec 2026
+!
+! Last configuration change at 17:43:49 UTC Sun Dec 27 2026
+!
+version 17.18
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname Switch
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip audit notify log
+ip audit po max-events 100
+ip cef
+login on-success log
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-67108976
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-67108976
+ revocation-check none
+ rsakeypair TP-self-signed-67108976
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-67108976
+ certificate self-signed 01
+  3082032C 30820214 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  2F312D30 2B060355 04030C24 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 36373130 38393736 301E170D 32363132 32353233 34383533 
+  5A170D33 36313232 34323334 3835335A 302F312D 302B0603 5504030C 24494F53 
+  2D53656C 662D5369 676E6564 2D436572 74696669 63617465 2D363731 30383937 
+  36308201 22300D06 092A8648 86F70D01 01010500 0382010F 00308201 0A028201 
+  0100AD33 07CA9810 7AB19D1F A6866EBC C1DF04D4 FFAB427D 8D394BEF FA5F4A82 
+  42970352 547581B4 C2A10E3F A584CB2F 1C350EB8 ED58869B 9A70F764 1F4E0F43 
+  A73A3839 F945BEF6 DD954B35 B0F96F4B 3DD240F8 B9C56126 DE304A8D 6D9FB5F4 
+  FE562F66 22E2E236 21B99C27 DAD10F66 675CE017 6D2AEA25 869AC92C 12DFA7B9 
+  4C0DB778 DC8C61E7 B10480C1 F1B09E22 3AD26DFA 394F7E58 210E209A AA3B712C 
+  E75EEF23 811B1E68 A378AEB8 EB782B49 656ACA55 1A80D2AB 6914D85F A8C665F6 
+  71E21A75 82B124E7 A454751B 5D99DABF A14F13AB BC2F738B 04AB3B84 88933B39 
+  860805B4 336BC268 72310971 49822CD3 9A44464B 6928B706 82C2BB9C AEAF5749 
+  30850203 010001A3 53305130 1D060355 1D0E0416 0414AF6A CCFCAF66 A3F0C935 
+  91685885 4BA5DE53 6B17301F 0603551D 23041830 168014AF 6ACCFCAF 66A3F0C9 
+  35916858 854BA5DE 536B1730 0F060355 1D130101 FF040530 030101FF 300D0609 
+  2A864886 F70D0101 0D050003 82010100 A0065BB1 DEF9FBFA 3531E512 857E1E3E 
+  C5EA30CC 52CDDA2B 90AC7343 39F3A80D 7220C38D 96DEA700 F607056C 239BB70F 
+  EC890577 E0BD49AE 3EBBC690 87585B63 3E7E6070 B94178A3 79FABA07 177DBCC8 
+  369F93C4 4C1169D3 AB14AD75 BCF7D4B4 3E9FA941 E51A87E4 2C01F202 911C94E3 
+  4FA33B0E 98BD9A94 47E13153 22573957 05ACD492 520C7880 F07663D6 C316FE61 
+  27925E99 05DD48BF 1EF43EAC 6410309B 2E6DF001 A10DBB39 23378836 A0056794 
+  37732E0B 1DDA2296 421170B6 5E2AE2F6 F44E9524 61A9DBCD C6537508 788DE032 
+  6D8666AE 10B6EACE 00293CB8 02850FDB A7AFFEB7 4B032411 98597890 F1F4177A 
+  34F76E5C B72B3AA5 E367D0FE 8E40EAB6
+  	quit
+!
+!
+memory free low-watermark processor 79236
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+!
+vlan internal allocation policy ascending
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ switchport access vlan 50
+ switchport mode access
+!
+interface Ethernet0/1
+ switchport access vlan 50
+ switchport mode access
+!
+interface Ethernet0/2
+ switchport access vlan 60
+ switchport mode access
+!
+interface Ethernet0/3
+ switchport access vlan 60
+ switchport mode access
+!
+interface Ethernet1/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet1/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet1/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet1/3
+!
+interface Ethernet2/0
+!
+interface Ethernet2/1
+!
+interface Ethernet2/2
+!
+interface Ethernet2/3
+!
+interface Ethernet3/0
+!
+interface Ethernet3/1
+!
+interface Ethernet3/2
+!
+interface Ethernet3/3
+!
+ip forward-protocol nd
+!
+!
+ip http server
+ip http secure-server
+ip ssh bulk-mode 131072
+!
+no logging btrace
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login
+ transport input ssh
+!
+!
+end
