@@ -1,4 +1,4 @@
-! SW-1 (EVE-NG node Switch21) - running configuration, Project-1, 27 Dec 2026
+! SW-1 (EVE-NG node Switch21) - running configuration, 27 Dec 2026
 !
 ! Last configuration change at 17:43:49 UTC Sun Dec 27 2026
 !

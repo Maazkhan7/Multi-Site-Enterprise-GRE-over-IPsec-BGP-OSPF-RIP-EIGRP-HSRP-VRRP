@@ -32,7 +32,11 @@ Two company sites and an ISP, each running a different routing protocol, joined 
 
 ## 🗺️ Topology
 
-![Topology](topology.png)
+![Topology in EVE-NG](topology.png)
+
+**Diagram with addresses, protocols and the tunnel:**
+
+![Topology diagram](topology-diagram.png)
 
 | Device (EVE node) | Interface | Address | Connects to |
 |---|---|---|---|
@@ -255,10 +259,11 @@ The same PC still reaches VLAN 70. The first hop is now `192.168.1.2` (HSRP-1) a
 
 | File | Description |
 |---|---|
-| `topology.png` | Network diagram |
+| `topology.png` | Topology in EVE-NG |
+| `topology-diagram.png` | Diagram with addresses, protocols and the tunnel |
 | `00` – `20` `.png` | Troubleshooting, test and verification screenshots |
 | `configs/` | Running configuration of all 11 routers and switches (pre-shared key removed) |
-| `project-1-eve-ng-lab.zip` | EVE-NG lab file |
+| `eve-ng-lab.zip` | EVE-NG lab file |
 
 ---
 

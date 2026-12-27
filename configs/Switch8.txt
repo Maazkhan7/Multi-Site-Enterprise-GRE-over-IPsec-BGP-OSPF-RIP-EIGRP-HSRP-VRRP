@@ -1,4 +1,4 @@
-! Switch8 (EVE-NG node Switch8) - running configuration, Project-1, 27 Dec 2026
+! Switch8 (EVE-NG node Switch8) - running configuration, 27 Dec 2026
 !
 ! Last configuration change at 17:43:51 UTC Sun Dec 27 2026
 !

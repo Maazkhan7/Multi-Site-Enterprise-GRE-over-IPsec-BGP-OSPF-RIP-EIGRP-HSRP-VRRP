@@ -1,4 +1,4 @@
-! Switch7 (EVE-NG node Switch7) - running configuration, Project-1, 27 Dec 2026
+! Switch7 (EVE-NG node Switch7) - running configuration, 27 Dec 2026
 !
 ! Last configuration change at 17:43:49 UTC Sun Dec 27 2026
 !
